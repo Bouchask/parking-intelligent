@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#142941;font:15px system-ui}
+main{max-width:1280px;margin:auto;padding:24px}
+header,section,.legend,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:20px;border-bottom:1px solid #d8e1eb}
+strong{font-size:18px}
+i,button,.scan{background:#1557cb;color:white;font:600 14px system-ui;padding:12px 17px;border:0;border-radius:10px;cursor:pointer}
+i{display:inline-block;margin-right:10px;font-size:20px;background:#112e50}
+button:hover,.scan:hover{filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:default}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.5px}
+.stats,.grid{display:grid;gap:16px;margin:18px 0;grid-template-columns:repeat(4,1fr)}
+.grid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}
+article{background:white;border:1px solid #dfe6ee;padding:20px;border-radius:18px;min-width:0;box-shadow:0 5px 14px #233d5b06}
+b{display:block;font-size:32px;margin-top:5px;font-variant-numeric:tabular-nums}
+.stats article:first-child{background:#dcf8ef;color:#04674e}
+.stats article:nth-child(2),.pick,em,.light{background:#e5efff;color:#124ca7}
+.stats article:nth-child(3){background:#142f50;color:white}
+svg{width:100%;margin:16px 0;border-radius:12px}
+text{font:700 11px system-ui;fill:white}
+p,small,span,label{color:#52667d;line-height:1.5}
+.legend{justify-content:center;font-size:13px}
+.legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#12ba83;border:1px solid #1232}
+.legend span:nth-child(2):before{background:#398aff}
+.legend span:nth-child(3):before{background:#ff584f}
+.legend span:nth-child(4):before{background:gold}
+.legend span:last-child:before{background:white;border-color:#64748b}
+nav{background:#eff3f8;padding:4px;border-radius:12px}
+nav button{flex:1;background:none;color:#456}
+nav button[aria-pressed=true]{background:white;color:#1557cb;box-shadow:0 2px 6px #1232}
+label:not(.scan){display:block;margin:12px 0 5px;font-size:14px}
+input:not([hidden]),select{display:block;margin-top:5px;width:100%;padding:10px;border:1px solid #cedadc;border-radius:8px;background:white;font:inherit;color:#142941}
+input[type=file]{border:1px dashed #98b2d5;background:#f6faff}
+.pair{display:grid;grid-template-columns:1.6fr 1fr}
+.pair label{min-width:0}
+.pick{padding:12px;border-radius:10px;margin:12px 0;font-size:14px}
+.pick strong{font-size:24px}
+article>button{width:100%;margin-top:6px}
+.row{margin-top:14px;padding-top:14px;border-top:1px solid #e6ecf3}
+em,.row button,.history button{padding:8px 12px;border-radius:8px;font-style:normal}
+.history{overflow:auto;margin-top:18px}
+table{width:100%;margin-top:12px;text-align:left;white-space:nowrap;font-size:14px;border-collapse:collapse}
+td,th{padding:12px 8px;border-top:1px solid #edf1f6}
+[role=alert]{background:#ffe4df;color:#922313;padding:12px;position:sticky;top:0;z-index:1}
+.overlay{position:fixed;inset:0;background:#102135aa;display:grid;place-items:center;z-index:2;overflow:auto;padding:16px}
+.overlay article{width:min(420px,100%);padding:28px}
+.overlay section{margin-top:20px}
+@media(max-width:900px){main{padding:12px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px}}
+@media print{body{background:white}main>*:not(.overlay),.overlay section,nextjs-portal{display:none!important}.overlay{display:block;position:static;background:white}.overlay article{box-shadow:none;width:100%}}
+.reading{display:grid;gap:6px;justify-items:center;margin:12px 0}
+.reading output{display:flex;border:2px solid #172535;border-radius:7px}
+.reading output span{color:#101d2f;padding:3px 10px;font:700 22px/1.35 monospace}
+.reading output span+span{border-left:2px solid}
+.repair{padding:10px;background:#fff5da;border-radius:10px}
+.slip{margin:auto;width:48mm;max-width:100%;font:10pt/1.35 monospace;color:black;text-align:center;overflow-wrap:anywhere}
+.slip strong{font-size:17pt;letter-spacing:3px}
+.slip h2,.slip footer{border-block:1px dashed;padding:2mm 0;margin:2mm 0;font-size:13pt}
+.slip dl{margin:2mm 0;text-align:left}
+.slip dt{font-weight:bold}
+.slip dd{margin:0 0 1mm;font-size:9pt}
+.slip footer{font-size:10pt}
+.slip b{font-size:16pt}
+@page{margin:0}
+@media print{
+ html,body,main,.overlay,.overlay article{padding:0;margin:0;border:none;max-width:none;overflow:visible}
+ .slip{padding:3mm 0;break-inside:avoid}
+}
